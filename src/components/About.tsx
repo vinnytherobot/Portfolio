@@ -45,14 +45,14 @@ export function About() {
                         </div>
 
                         <p className="text-lg text-muted-foreground leading-relaxed">
-                            Sou um desenvolvedor full stack com mais de 3 anos de experiência criando soluções web inovadoras.
+                            Sou um desenvolvedor full stack com mais de 4 anos de experiência criando soluções web inovadoras.
                             Minha paixão é transformar problemas complexos em interfaces simples e intuitivas.
                         </p>
 
                         <p className="text-lg text-muted-foreground leading-relaxed">
                             Ao longo da minha carreira, trabalhei com diversas tecnologias modernas e sempre busco estar
                             atualizado com as últimas tendências do mercado. Acredito que a combinação de código de qualidade
-                            com um design excepcional é a chave para criar produtos digitais memoráveis.
+                            com um design excepcional é a chave para criar produtos digitais de excelência.
                         </p>
                     </div>
 
