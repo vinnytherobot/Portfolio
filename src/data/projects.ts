@@ -50,13 +50,13 @@ export const projects = [
         color: "from-green-500/20 to-teal-500/20"
     },
     {
-        title: "Logscope",
+        title: "Logscope CLI",
         subtitle: "Visualizador de Logs",
         description: "Um visualizador de logs de linha de comando elegante que transforma logs desorganizados em uma saída de terminal estruturada, colorida e legível.",
         tech: ["Python"],
-        image: "https://raw.githubusercontent.com/vinnytherobot/logscope/main/assets/logo.png",
-        github: "https://github.com/vinnytherobot/logscope",
-        demo: "https://github.com/vinnytherobot/logscope/blob/main/README.md",
+        image: "https://raw.githubusercontent.com/vinnytherobot/logscope-cli/main/assets/logscope-logo.png",
+        github: "https://github.com/vinnytherobot/logscope-cli",
+        demo: "https://github.com/vinnytherobot/logscope-cli/blob/main/README.md",
         color: "from-blue-500/20 to-cyan-500/20"
     }
 ];
