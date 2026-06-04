@@ -1,19 +1,54 @@
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
-    motion,
-    useScroll,
-    useTransform
-} from "framer-motion";
-import {
+    ChevronRight,
+    Layers,
     Layout,
     Server,
     Settings,
     Smartphone,
     Users,
-    ChevronRight
 } from "lucide-react";
 import { useRef } from "react";
+
+const skillCategories = [
+    {
+        title: "Frontend",
+        icon: Layout,
+        skills: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
+        color: "text-cyan-300",
+        level: "96%",
+    },
+    {
+        title: "Backend",
+        icon: Server,
+        skills: ["Node.js", "Express", "PostgreSQL", "Prisma", "REST APIs", "TypeScript"],
+        color: "text-primary",
+        level: "92%",
+    },
+    {
+        title: "Mobile",
+        icon: Smartphone,
+        skills: ["React Native", "Expo", "Responsive Design", "TypeScript"],
+        color: "text-emerald-300",
+        level: "86%",
+    },
+    {
+        title: "DevOps & Tools",
+        icon: Settings,
+        skills: ["Docker", "Git/Github", "CI/CD", "Vercel", "Linux"],
+        color: "text-accent",
+        level: "88%",
+    },
+    {
+        title: "Soft Skills",
+        icon: Users,
+        skills: ["Trabalho em equipe", "Comunicação", "Resolução de Problemas", "Agilidade"],
+        color: "text-rose-300",
+        level: "94%",
+    },
+];
 
 export function Skills() {
     const containerRef = useRef(null);
@@ -22,119 +57,91 @@ export function Skills() {
         offset: ["start end", "end start"]
     });
 
-    const translateY = useTransform(scrollYProgress, [0, 0.5], [100, 0]);
-
-    const skillCategories = [
-        {
-            title: "Frontend",
-            icon: Layout,
-            skills: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
-            color: "text-blue-400"
-        },
-        {
-            title: "Backend",
-            icon: Server,
-            skills: ["Node.js", "Express", "PostgreSQL", "Prisma", "REST APIs", "TypeScript"],
-            color: "text-purple-400"
-        },
-        {
-            title: "Mobile",
-            icon: Smartphone,
-            skills: ["React Native", "Expo", "Responsive Design", "TypeScript"],
-            color: "text-emerald-400"
-        },
-        {
-            title: "DevOps & Tools",
-            icon: Settings,
-            skills: ["Docker", "Git/Github", "CI/CD", "Vercel", "Linux"],
-            color: "text-orange-400"
-        },
-        {
-            title: "Soft Skills",
-            icon: Users,
-            skills: ["Trabalho em equipe", "Comunicação", "Resolução de Problemas", "Agilidade"],
-            color: "text-pink-400"
-        }
-    ];
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2
-            }
-        }
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, scale: 0.9, y: 20 },
-        visible: {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            transition: {
-                duration: 0.5,
-                ease: [0.16, 1, 0.3, 1] as any
-            }
-        }
-    };
+    const translateY = useTransform(scrollYProgress, [0, 0.5], [70, 0]);
 
     return (
-        <section id="skills" className="py-32 px-6 bg-secondary/10 relative overflow-hidden" ref={containerRef}>
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(var(--primary),0.05),transparent)] pointer-events-none" />
+        <section id="skills" className="relative overflow-hidden bg-secondary/20 px-6 py-32" ref={containerRef}>
+            <div className="absolute inset-0 kinetic-grid opacity-25 [mask-image:linear-gradient(transparent,black_22%,black_75%,transparent)]" />
 
             <motion.div
-                className="container mx-auto max-w-6xl relative z-10"
+                className="container relative z-10 mx-auto max-w-6xl"
                 style={{ y: translateY }}
             >
-                <div className="text-center mb-20 space-y-4">
-                    <motion.span
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        className="text-primary font-medium tracking-widest uppercase text-sm"
-                    >
-                        Expertise técnica
-                    </motion.span>
-                    <h2 className="text-5xl md:text-6xl font-bold tracking-tight">
-                        Minhas Habilidades
-                    </h2>
-                    <div className="w-24 h-1.5 bg-linear-to-r from-primary via-accent to-primary mx-auto rounded-full"></div>
+                <div className="mb-20 grid gap-6 md:grid-cols-[0.9fr_1.1fr] md:items-end">
+                    <div className="space-y-4">
+                        <span className="inline-flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-[0.24em] text-primary">
+                            <Layers className="h-4 w-4" />
+                            Stack em ação
+                        </span>
+                        <h2 className="font-display text-5xl font-black leading-none tracking-normal md:text-7xl">
+                            Habilidades com cara de entrega real.
+                        </h2>
+                    </div>
+                    <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">
+                        Um conjunto técnico equilibrado para construir do conceito ao deploy, mantendo experiência,
+                        manutenção e performance no mesmo nível de exigência.
+                    </p>
                 </div>
 
                 <motion.div
-                    className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-                    variants={containerVariants}
+                    className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
+                    variants={{
+                        hidden: { opacity: 0 },
+                        visible: {
+                            opacity: 1,
+                            transition: { staggerChildren: 0.09, delayChildren: 0.12 }
+                        }
+                    }}
                 >
-                    {skillCategories.map((category, index) => (
+                    {skillCategories.map((category) => (
                         <motion.div
-                            key={index}
-                            variants={itemVariants}
-                            whileHover={{ y: -5 }}
+                            key={category.title}
+                            variants={{
+                                hidden: { opacity: 0, scale: 0.92, y: 24 },
+                                visible: {
+                                    opacity: 1,
+                                    scale: 1,
+                                    y: 0,
+                                    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+                                }
+                            }}
+                            whileHover={{ y: -8 }}
                             className="group"
                         >
-                            <Card className="p-8 h-full bg-card/40 backdrop-blur-xl border-border/50 hover:border-primary/40 transition-all duration-300">
-                                <div className="flex items-center gap-4 mb-6">
-                                    <div className={`p-3 rounded-xl bg-primary/10 ${category.color}`}>
-                                        <category.icon className="w-6 h-6" />
+                            <Card className="scanline h-full rounded-sm border-border/45 bg-card/35 p-7 backdrop-blur-xl transition-all duration-500 hover:border-primary/50 hover:shadow-[0_24px_70px_oklch(0_0_0_/_0.34)]">
+                                <div className="mb-6 flex items-center justify-between gap-4">
+                                    <div className="flex items-center gap-4">
+                                        <div className={`rounded-sm border border-primary/15 bg-background/50 p-3 ${category.color}`}>
+                                            <category.icon className="h-6 w-6" />
+                                        </div>
+                                        <h3 className="font-display text-2xl font-black tracking-normal">
+                                            {category.title}
+                                        </h3>
                                     </div>
-                                    <h3 className="text-2xl font-bold tracking-tight">
-                                        {category.title}
-                                    </h3>
+                                    <span className="font-mono text-xs font-bold text-primary">{category.level}</span>
+                                </div>
+
+                                <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-muted">
+                                    <motion.div
+                                        className="h-full rounded-full bg-linear-to-r from-primary via-accent to-cyan-300"
+                                        initial={{ width: 0 }}
+                                        whileInView={{ width: category.level }}
+                                        viewport={{ once: true }}
+                                        transition={{ delay: 0.2, duration: 1, ease: "easeOut" }}
+                                    />
                                 </div>
 
                                 <div className="flex flex-wrap gap-2.5">
-                                    {category.skills.map((skill, skillIndex) => (
+                                    {category.skills.map((skill) => (
                                         <Badge
-                                            key={skillIndex}
+                                            key={skill}
                                             variant="secondary"
-                                            className="px-4 py-1.5 text-xs font-semibold bg-primary/5 hover:bg-primary/15 border border-primary/10 transition-colors cursor-default"
+                                            className="rounded-sm border border-primary/10 bg-primary/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.08em] transition-colors hover:bg-primary/15"
                                         >
-                                            <ChevronRight className="w-3 h-3 mr-1 opacity-50" />
+                                            <ChevronRight className="h-3 w-3 opacity-55" />
                                             {skill}
                                         </Badge>
                                     ))}

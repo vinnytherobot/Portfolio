@@ -1,18 +1,22 @@
 "use client"
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
 export function Navigation() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [scrollProgress, setScrollProgress] = useState(0);
 
     useEffect(() => {
         const handleScroll = () => {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
             setIsScrolled(window.scrollY > 50);
+            setScrollProgress(scrollable > 0 ? window.scrollY / scrollable : 0);
         };
 
+        handleScroll();
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
@@ -34,15 +38,19 @@ export function Navigation() {
     return (
         <nav
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled || isMobileMenuOpen
-                ? "bg-background/80 backdrop-blur-lg shadow-lg border-b border-border/50"
+                ? "border-b border-primary/15 bg-background/72 shadow-[0_18px_70px_oklch(0_0_0_/_0.32)] backdrop-blur-2xl"
                 : "bg-transparent"
                 }`}
         >
+            <div
+                className="absolute left-0 top-0 h-px origin-left bg-linear-to-r from-primary via-accent to-cyan-300 transition-transform duration-150"
+                style={{ transform: `scaleX(${scrollProgress})`, width: "100%" }}
+            />
             <div className="container mx-auto px-6">
-                <div className="flex items-center justify-between h-20">
+                <div className="flex h-20 items-center justify-between">
                     <a
                         href="#home"
-                        className="text-2xl font-bold bg-linear-to-r from-primary to-accent bg-clip-text text-transparent"
+                        className="font-display text-xl font-black uppercase tracking-[0.28em] text-gradient-signal md:text-2xl"
                         onClick={(e) => {
                             e.preventDefault();
                             scrollToSection("#home");
@@ -51,8 +59,7 @@ export function Navigation() {
                         VINNYTHEROBOT
                     </a>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center gap-8">
+                    <div className="hidden items-center gap-8 md:flex">
                         {navItems.map((item) => (
                             <a
                                 key={item.href}
@@ -61,32 +68,32 @@ export function Navigation() {
                                     e.preventDefault();
                                     scrollToSection(item.href);
                                 }}
-                                className="text-muted-foreground hover:text-primary transition-colors font-medium"
+                                className="group relative text-sm font-bold uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary"
                             >
                                 {item.label}
+                                <span className="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
                             </a>
                         ))}
                     </div>
 
-                    {/* Mobile Menu Button */}
                     <Button
                         variant="ghost"
                         size="icon"
-                        className="md:hidden"
+                        className="rounded-sm border border-border/60 bg-card/30 md:hidden"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        aria-label="Abrir menu"
                     >
                         {isMobileMenuOpen ? (
-                            <X className="w-6 h-6" />
+                            <X className="h-6 w-6" />
                         ) : (
-                            <Menu className="w-6 h-6" />
+                            <Menu className="h-6 w-6" />
                         )}
                     </Button>
                 </div>
 
-                {/* Mobile Navigation */}
                 {isMobileMenuOpen && (
-                    <div className="md:hidden pb-6">
-                        <div className="flex flex-col gap-4">
+                    <div className="pb-6 md:hidden">
+                        <div className="flex flex-col gap-3">
                             {navItems.map((item) => (
                                 <a
                                     key={item.href}
@@ -95,7 +102,7 @@ export function Navigation() {
                                         e.preventDefault();
                                         scrollToSection(item.href);
                                     }}
-                                    className="text-muted-foreground hover:text-primary transition-colors font-medium py-2"
+                                    className="rounded-sm border border-border/40 bg-card/25 px-4 py-3 font-bold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-primary"
                                 >
                                     {item.label}
                                 </a>
